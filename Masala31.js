@@ -1,0 +1,20 @@
+// Berilgan s = "A man, a plan, a canal: Panama" — faqat harf va sonlarni hisobga olib palindrom ekanini tekshiring.
+
+const trap = (height) => {
+    let left = 0, right = height.length - 1;
+    let leftMax = 0, rightMax = 0;
+    let totalWater = 0;
+
+    while (left < right) {
+        if (height[left] < height[right]) {
+            height[left] >= leftMax ? (leftMax = height[left]) : (totalWater += leftMax - height[left]);
+            left++;
+        } else {
+            height[right] >= rightMax ? (rightMax = height[right]) : (totalWater += rightMax - height[right]);
+            right--;
+        }
+    }
+    return totalWater;
+};
+
+console.log(trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]));
